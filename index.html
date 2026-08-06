@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">برومبت لاب — باكات برومبت جاهزة للاحتراف</title>
+<meta name="description" id="pageDesc" content="برومبت لاب: باكات برومبتات مُختبرة لصناع المحتوى والمسوّقين — مجانية، مقفولة، وللبيع.">
+<meta property="og:title" content="برومبت لاب">
+<meta property="og:description" content="باكات برومبت مُختبرة لصناع المحتوى والمسوّقين">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2312142b%22/><text x=%2250%25%22 y=%2263%25%22 font-size=%2250%22 text-anchor=%22middle%22 fill=%22%23e8a33d%22 font-family=%22monospace%22>;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12142b; --bg:#eef0f5; --panel:#ffffff; --panel-2:#e3e6ee;
+    --amber:#e8a33d; --amber-deep:#c07f21; --teal:#157a70;
+    --line:#c9cddb; --muted:#5a5f78; --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;}
+  html[lang="en"] body{font-family:'Inter',sans-serif;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  }
+  a{color:inherit;}
+  .skip-link{position:absolute;top:-60px;right:16px;background:var(--ink);color:#fff;padding:10px 16px;
+    border-radius:8px;z-index:200;transition:top .2s;}
+  .skip-link:focus{top:10px;}
+  :focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(238,240,245,.88);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;cursor:pointer;background:none;border:none;color:inherit;font-family:inherit;}
+  .brand-mark{width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(155deg,var(--ink) 0%,var(--teal) 130%);
+    display:flex;align-items:center;justify-content:center;color:var(--amber);
+    font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.9rem;flex-shrink:0;}
+  .nav-links{display:flex;gap:26px;font-weight:500;color:var(--muted);font-size:.94rem;}
+  .nav-links button{background:none;border:none;font:inherit;color:inherit;cursor:pointer;padding:0;}
+  .nav-links button:hover, .nav-links a:hover{color:var(--ink);}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.8rem;font-weight:700;}
+  .lang-switch button{padding:7px 13px;border:none;background:var(--panel);color:var(--muted);cursor:pointer;font:inherit;}
+  .lang-switch button.active{background:var(--ink);color:#fff;}
+  .nav-cta{background:var(--ink);color:#fff;padding:9px 20px;border-radius:999px;font-weight:600;
+    font-size:.88rem;text-decoration:none;white-space:nowrap;border:none;cursor:pointer;font-family:inherit;}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;}
+  @media (max-width:780px){
+    .nav-links{display:none;}
+    .menu-btn{display:block;}
+  }
+  .mobile-menu{display:none;flex-direction:column;gap:14px;padding:16px 24px 22px;border-top:1px solid var(--line);}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu button{background:none;border:none;text-align:inherit;font:inherit;font-weight:600;padding:6px 0;color:var(--ink);cursor:pointer;}
+
+  /* view transition container */
+  #app{min-height:60vh;}
+  .view{animation:fadeIn .38s ease both;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  .view.leaving{animation:fadeOut .22s ease both;}
+  @keyframes fadeOut{to{opacity:0;transform:translateY(-8px);}}
+
+  /* hero */
+  .hero{padding:70px 0 56px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px;}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;
+    font-size:.76rem;color:var(--teal);background:rgba(21,122,112,.09);
+    border:1px solid rgba(21,122,112,.25);padding:6px 14px;border-radius:999px;margin-bottom:20px;}
+  .eyebrow::before{content:"●";font-size:.6rem;color:var(--amber-deep);}
+  h1{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:900;line-height:1.18;margin:0 0 20px;letter-spacing:-.5px;}
+  h1 .accent{color:var(--amber-deep);}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:520px;margin:0 0 30px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:11px;
+    font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .15s ease;border:1px solid transparent;cursor:pointer;font-family:inherit;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 24px -10px rgba(18,20,43,.55);}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+
+  .terminal{background:var(--ink);border-radius:18px;padding:22px 22px 26px;
+    box-shadow:0 30px 60px -25px rgba(18,20,43,.55);border:1px solid #262a4d;}
+  .term-bar{display:flex;gap:7px;margin-bottom:16px;}
+  .term-dot{width:11px;height:11px;border-radius:50%;background:#3a3e63;}
+  .term-body{font-family:'IBM Plex Mono',monospace;font-size:.84rem;color:#c9cdf0;direction:ltr;text-align:left;}
+  .term-line{color:#7a7fb8;margin-bottom:6px;}
+  .term-prompt{color:#f3f4ff;min-height:1.4em;}
+  .caret{display:inline-block;width:8px;height:1.1em;background:var(--amber);vertical-align:text-bottom;
+    animation:blink 1s step-end infinite;margin-inline-start:2px;}
+  @keyframes blink{50%{opacity:0;}}
+  .term-output{margin-top:16px;padding-top:16px;border-top:1px dashed #33375e;color:#8fe3d3;opacity:0;
+    animation:reveal .6s ease forwards;animation-delay:2.4s;}
+  @keyframes reveal{to{opacity:1;}}
+
+  section{padding:58px 0;}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px;}
+  .section-head h2{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:900;margin:0;}
+  .section-head p{color:var(--muted);margin:6px 0 0;max-width:480px;}
+
+  .tabs{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap;}
+  .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+    font-weight:600;font-size:.86rem;cursor:pointer;color:var(--muted);transition:all .15s;font-family:inherit;}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:940px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr;}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:0;display:flex;flex-direction:column;overflow:hidden;
+    transition:transform .18s ease,box-shadow .18s ease;cursor:pointer;text-align:inherit;
+    font-family:inherit;width:100%;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(18,20,43,.35);}
+  .card-cover{height:96px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;}
+  .card-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .card-top{display:flex;align-items:center;justify-content:space-between;}
+  .badge{font-size:.7rem;font-weight:700;padding:5px 11px;border-radius:999px;font-family:'IBM Plex Mono',monospace;letter-spacing:.3px;}
+  .badge-free{background:rgba(21,122,112,.12);color:var(--teal);}
+  .badge-locked{background:rgba(232,163,61,.16);color:var(--amber-deep);}
+  .badge-paid{background:rgba(18,20,43,.08);color:var(--ink);}
+  .card h3{margin:0;font-size:1.04rem;font-weight:800;}
+  .card p{margin:0;color:var(--muted);font-size:.9rem;flex:1;}
+  .card-meta{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line);}
+  .price{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.92rem;}
+  .card-btn{font-size:.83rem;font-weight:700;padding:9px 16px;border-radius:9px;background:var(--ink);color:#fff;}
+  .card-btn.locked{background:var(--amber-deep);}
+  .card-btn.free{background:var(--teal);}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:800px){.steps{grid-template-columns:1fr;}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;}
+  .step-num{font-family:'IBM Plex Mono',monospace;color:var(--amber-deep);font-weight:700;font-size:.84rem;margin-bottom:10px;display:block;}
+  .step h4{margin:0 0 8px;font-size:1rem;font-weight:800;}
+  .step p{margin:0;color:var(--muted);font-size:.89rem;}
+
+  /* product detail page */
+  .breadcrumb{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.88rem;margin-bottom:26px;}
+  .breadcrumb button{background:none;border:none;color:var(--teal);font-weight:700;cursor:pointer;font:inherit;padding:0;}
+  .detail-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start;}
+  @media (max-width:880px){.detail-grid{grid-template-columns:1fr;}}
+  .detail-cover{border-radius:18px;height:280px;display:flex;align-items:center;justify-content:center;
+    font-size:3.4rem;color:#fff;box-shadow:0 22px 46px -24px rgba(18,20,43,.4);}
+  .detail-badges{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+  .detail-title{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:900;margin:20px 0 12px;line-height:1.25;}
+  .detail-sub{color:var(--muted);font-size:1.02rem;margin:0 0 26px;}
+  .detail-buybar{display:flex;align-items:center;justify-content:space-between;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:28px;}
+  .buybar-price{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:1.1rem;}
+  .feature-list{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .feature-list li{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;color:var(--ink);}
+  .feature-list li::before{content:"✓";color:var(--teal);font-weight:700;flex-shrink:0;}
+  .detail-block{margin-bottom:26px;}
+  .detail-block h3{font-size:1.02rem;font-weight:800;margin:0 0 10px;}
+  .detail-block p{color:var(--muted);margin:0;font-size:.94rem;}
+  .sample-box{background:var(--ink);border-radius:12px;padding:18px 20px;color:#c9cdf0;
+    font-family:'IBM Plex Mono',monospace;font-size:.83rem;direction:ltr;text-align:left;line-height:1.7;}
+  .related{margin-top:50px;}
+  .related h3{font-size:1.2rem;font-weight:900;margin:0 0 20px;}
+
+  .not-found{text-align:center;padding:80px 20px;}
+  .not-found .code{font-family:'IBM Plex Mono',monospace;color:var(--amber-deep);font-weight:700;font-size:.9rem;letter-spacing:2px;}
+  .not-found h2{font-size:1.8rem;margin:14px 0 10px;}
+  .not-found p{color:var(--muted);margin:0 0 26px;}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;margin-top:20px;}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:.86rem;}
+  .foot-links{display:flex;gap:20px;}
+  .foot-links a,.foot-links button{text-decoration:none;color:var(--muted);background:none;border:none;font:inherit;cursor:pointer;}
+  .foot-links a:hover,.foot-links button:hover{color:var(--ink);}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link" id="skipLink">تخطَّ إلى المحتوى</a>
+
+<header>
+  <div class="wrap nav">
+    <button class="brand" id="logoBtn">
+      <span class="brand-mark">;_</span>
+      <span id="brandName">برومبت لاب</span>
+    </button>
+    <nav class="nav-links">
+      <button data-nav="store" id="navStore">المتجر</button>
+      <button data-nav="how" id="navHow">كيف يعمل</button>
+      <button data-nav="free" id="navFree">مجاني</button>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btnAr" class="active">AR</button>
+        <button id="btnEn">EN</button>
+      </div>
+      <button class="nav-cta" id="ctaStore">تصفّح الباكات</button>
+      <button class="menu-btn" id="menuToggle" aria-label="menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button data-nav="store">المتجر</button>
+    <button data-nav="how">كيف يعمل</button>
+    <button data-nav="free">مجاني</button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="app"></div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span id="footNote">© برومبت لاب — جميع الباكات مُختبرة قبل النشر.</span>
+    <div class="foot-links">
+      <button data-nav="store" id="footStore">المتجر</button>
+      <button data-nav="how" id="footHow">كيف يعمل</button>
+      <a href="mailto:hello@example.com" id="footContact">تواصل</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------------- i18n ---------------- */
+const STR = {
+  ar:{
+    skip:"تخطَّ إلى المحتوى", brand:"برومبت لاب",
+    navStore:"المتجر", navHow:"كيف يعمل", navFree:"مجاني", cta:"تصفّح الباكات",
+    heroEyebrow:"مختبر برومبتات عربي",
+    heroTitle1:"من فكرة غامضة", heroTitle2:"إلى نتيجة دقيقة", heroTitle3:"— في برومبت واحد",
+    heroLede:"باكات برومبت مُختبرة ومصنّفة حسب الأداة والهدف، بعضها مجاني بالكامل، وبعضها مقفول أو للبيع — بدون حشو، بدون وعود فارغة.",
+    heroBtn1:"شوف المتجر", heroBtn2:"جرّب باكة مجانية",
+    termFile:"// prompt-lab / pack: social-hooks-v3",
+    termTyping:"اكتب لي 3 هوكات لمنشور عن ",
+    termOutput:"✓ الناتج: 3 صياغات جاهزة للنشر، بنبرة واحدة متسقة.",
+    storeTitle:"المتجر", storeSub:"كل باكة موصوفة بوضوح: إيه اللي جواها، لمين، وإزاي توصلها.",
+    tabAll:"الكل", tabFree:"مجاني", tabLocked:"مقفول", tabPaid:"للبيع",
+    howTitle:"كيف يعمل المتجر", howSub:"ثلاث درجات وصول واضحة، كل واحدة بوعد يتحقق فعلاً.",
+    step1t:"تحميل مباشر بدون شروط", step1d:"باكات تعريفية تُبنى الثقة بيها، بدون أي قفل أو عرض.",
+    step2t:"فتح بإكمال عرض راعٍ", step2d:"الباكة حقيقية وجاهزة قبل ما تفتحها؛ العرض واضح كخطوة اختيارية لدعم الموقع.",
+    step3t:"شراء مباشر عبر Gumroad", step3d:"الباكات المتقدمة والمخصصة، مع دعم وتحديثات مستمرة.",
+    priceFree:"بدون مقابل", priceLocked:"فتح عبر عرض", pricePaid:"على Gumroad",
+    btnFree:"تحميل مباشر", btnLocked:"فتح الباكة", btnPaid:"شراء الآن",
+    breadcrumbHome:"الرئيسية", breadcrumbStore:"المتجر",
+    whatsInside:"اللي جوا الباكة", idealFor:"مناسبة لـ", sample:"مثال حقيقي من الباكة", requirements:"تعمل مع",
+    relatedTitle:"باكات مشابهة",
+    notFoundCode:"404", notFoundTitle:"الصفحة مش موجودة", notFoundText:"يمكن الرابط اتغيّر أو الباكة اتشالت.",
+    notFoundBtn:"رجوع للمتجر",
+    footNote:"© برومبت لاب — جميع الباكات مُختبرة قبل النشر.", footContact:"تواصل",
+    dir:"rtl", lang:"ar"
+  },
+  en:{
+    skip:"Skip to content", brand:"Prompt Lab",
+    navStore:"Store", navHow:"How it works", navFree:"Free", cta:"Browse packs",
+    heroEyebrow:"An Arabic-rooted prompt lab",
+    heroTitle1:"From a vague idea", heroTitle2:"to a precise result", heroTitle3:"— in one prompt",
+    heroLede:"Prompt packs tested and sorted by tool and goal — some fully free, some unlockable, some for sale. No filler, no empty promises.",
+    heroBtn1:"See the store", heroBtn2:"Try a free pack",
+    termFile:"// prompt-lab / pack: social-hooks-v3",
+    termTyping:"Write me 3 hooks for a post about ",
+    termOutput:"✓ Output: 3 publish-ready lines, one consistent voice.",
+    storeTitle:"Store", storeSub:"Every pack is described plainly: what's inside, who it's for, how you get it.",
+    tabAll:"All", tabFree:"Free", tabLocked:"Locked", tabPaid:"For sale",
+    howTitle:"How the store works", howSub:"Three clear access tiers, each with a promise that actually holds.",
+    step1t:"Direct download, no strings", step1d:"Intro packs that build trust — no lock, no offer.",
+    step2t:"Unlock via a sponsor offer", step2d:"The pack is real and ready before you unlock it; the offer is a clearly optional way to support the site.",
+    step3t:"Buy directly via Gumroad", step3d:"Advanced and custom packs, with ongoing support and updates.",
+    priceFree:"Free", priceLocked:"Unlock via offer", pricePaid:"On Gumroad",
+    btnFree:"Download", btnLocked:"Unlock pack", btnPaid:"Buy now",
+    breadcrumbHome:"Home", breadcrumbStore:"Store",
+    whatsInside:"What's inside", idealFor:"Ideal for", sample:"Real sample from the pack", requirements:"Works with",
+    relatedTitle:"Related packs",
+    notFoundCode:"404", notFoundTitle:"Page not found", notFoundText:"The link may have changed or the pack was removed.",
+    notFoundBtn:"Back to store",
+    footNote:"© Prompt Lab — every pack tested before publishing.", footContact:"Contact",
+    dir:"ltr", lang:"en"
+  }
+};
+
+/* ---------------- product catalog ---------------- */
+const PRODUCTS = [
+  { id:"social-hooks", cat:"free", icon:"✎", grad:"linear-gradient(135deg,#157a70,#0e5951)", cta:"free",
+    ar:{title:"باكة انطلاقة — 10 برومبتات كتابة", desc:"عناوين، افتتاحيات، ودعوات لاتخاذ إجراء لمنشورات السوشيال ميديا.",
+      long:"مجموعة مصممة كنقطة بداية آمنة: 10 برومبتات مُختبرة لكتابة عناوين تلفت الانتباه، جمل افتتاحية، ودعوات لاتخاذ إجراء تناسب منشورات فيسبوك وإنستغرام. كل برومبت مكتوب بصيغة جاهزة للنسخ واللصق مباشرة في أي أداة نصية.",
+      bullets:["10 برومبتات جاهزة للنسخ مباشرة","تصنيف حسب نوع المنشور (تعليمي / ترويجي / تفاعلي)","أمثلة لناتج فعلي مرفقة مع كل برومبت"],
+      ideal:"صنّاع محتوى مبتدئين وأصحاب صفحات صغيرة", sampleText:"اكتب 3 عناوين لمنشور عن [الموضوع]، بنبرة فضولية، كل عنوان أقل من 10 كلمات.", reqs:"ChatGPT، Gemini، أي أداة نصية"},
+    en:{title:"Starter pack — 10 writing prompts", desc:"Headlines, openers, and CTAs for social posts.",
+      long:"A safe starting point: 10 tested prompts for attention-grabbing headlines, opening lines, and calls to action fit for Facebook and Instagram posts. Every prompt is copy-paste ready for any text tool.",
+      bullets:["10 copy-paste ready prompts","Sorted by post type (educational / promo / engagement)","Real sample output attached to each prompt"],
+      ideal:"Beginner creators and small page owners", sampleText:"Write 3 headlines for a post about [topic], curious tone, each under 10 words.", reqs:"ChatGPT, Gemini, any text tool"}},
+
+  { id:"midjourney-visual", cat:"locked", icon:"🎨", grad:"linear-gradient(135deg,#c07f21,#8f5a12)", cta:"locked",
+    ar:{title:"باكة Midjourney — 40 برومبت بصري", desc:"برومبتات جاهزة لأنماط بصرية محددة (سينمائي، فلات، نيون).",
+      long:"40 برومبت مُقسّمة على 5 أنماط بصرية مختلفة (سينمائي، فلات ديزاين، نيون، مائي، فوتوريالستيك)، مع القيم الدقيقة للإضاءة والزوايا وباراميترات Midjourney جاهزة.",
+      bullets:["40 برومبت موزعة على 5 أنماط بصرية","باراميترات Midjourney (--ar, --stylize) مضبوطة مسبقاً","دليل مصغّر لتعديل الألوان والإضاءة"],
+      ideal:"مصممين وصناع محتوى بصري يحتاجون اتساق أسلوب", sampleText:"cinematic portrait, golden hour rim light, 35mm, shallow depth --ar 3:2 --stylize 250", reqs:"Midjourney v6 أو أحدث"},
+    en:{title:"Midjourney pack — 40 visual prompts", desc:"Ready prompts for specific visual styles (cinematic, flat, neon).",
+      long:"40 prompts split across 5 visual styles (cinematic, flat design, neon, watercolor, photoreal), with precise lighting/angle values and Midjourney parameters pre-tuned.",
+      bullets:["40 prompts across 5 visual styles","Midjourney parameters (--ar, --stylize) pre-set","Mini guide for adjusting color and lighting"],
+      ideal:"Designers and visual creators who need style consistency", sampleText:"cinematic portrait, golden hour rim light, 35mm, shallow depth --ar 3:2 --stylize 250", reqs:"Midjourney v6 or newer"}},
+
+  { id:"agent-automation", cat:"paid", icon:"💼", grad:"linear-gradient(135deg,#12142b,#2a2e55)", cta:"paid", price:"$9",
+    ar:{title:"باكة الوكيل الذكي — 22 برومبت أتمتة", desc:"برومبتات لبناء وكلاء AI لخدمة العملاء وتلخيص المحتوى.",
+      long:"22 برومبت متقدم لبناء وكلاء AI فعليين: من الرد التلقائي على استفسارات العملاء، إلى تلخيص اجتماعات وملفات طويلة، مع شرح خطوة بخطوة لكل حالة استخدام وكيفية دمجها في أدوات مثل Zapier أو Make.",
+      bullets:["22 برومبت أتمتة لحالات استخدام حقيقية","شرح خطوة بخطوة للدمج مع Zapier / Make","أمثلة قبل وبعد لكل حالة"],
+      ideal:"فريلانسرز وأصحاب أعمال صغيرة يبنون أتمتة", sampleText:"You are a support triage agent. Classify the ticket into [billing/technical/other], extract the urgency level, and draft a first reply.", reqs:"أي LLM يدعم system prompts"},
+    en:{title:"AI agent pack — 22 automation prompts", desc:"Prompts for building support and summarization AI agents.",
+      long:"22 advanced prompts for building real AI agents: from auto-replying to customer queries to summarizing long meetings and documents, with step-by-step guidance for integrating with tools like Zapier or Make.",
+      bullets:["22 automation prompts for real use cases","Step-by-step Zapier / Make integration guidance","Before/after examples for each case"],
+      ideal:"Freelancers and small business owners building automation", sampleText:"You are a support triage agent. Classify the ticket into [billing/technical/other], extract the urgency level, and draft a first reply.", reqs:"Any LLM that supports system prompts"}},
+
+  { id:"prompt-cheatsheet", cat:"free", icon:"📊", grad:"linear-gradient(135deg,#157a70,#0e5951)", cta:"free",
+    ar:{title:"ورقة غش — صياغة برومبت احترافي", desc:"قالب من 5 خطوات لبناء أي برومبت: السياق، الدور، الشكل، القيود، الأمثلة.",
+      long:"إطار عمل بسيط من 5 عناصر تقدر تبني بيه أي برومبت من الصفر لأي هدف: السياق، الدور المطلوب من النموذج، الشكل النهائي، القيود، وأمثلة توضيحية. مرفق معاها 5 برومبتات مبنية بنفس الإطار كأمثلة.",
+      bullets:["إطار من 5 خطوات قابل لإعادة الاستخدام في أي مجال","5 أمثلة تطبيقية مبنية على نفس الإطار","نسخة PDF قابلة للطباعة"],
+      ideal:"أي حد بيبدأ في تعلم كتابة البرومبت", sampleText:"[السياق] + [الدور] + [الشكل المطلوب] + [القيود] + [مثال توضيحي واحد]", reqs:"أي أداة AI نصية"},
+    en:{title:"Cheat sheet — writing a professional prompt", desc:"A 5-step template for building any prompt: context, role, format, constraints, examples.",
+      long:"A simple 5-part framework for building any prompt from scratch for any goal: context, the model's role, final format, constraints, and illustrative examples — plus 5 example prompts built on the same framework.",
+      bullets:["Reusable 5-step framework for any domain","5 worked examples built on the framework","Printable PDF version"],
+      ideal:"Anyone starting to learn prompt writing", sampleText:"[Context] + [Role] + [Required format] + [Constraints] + [One illustrative example]", reqs:"Any text-based AI tool"}},
+
+  { id:"video-scripts", cat:"locked", icon:"🎬", grad:"linear-gradient(135deg,#c07f21,#8f5a12)", cta:"locked",
+    ar:{title:"باكة الفيديو — 30 برومبت سيناريو", desc:"سيناريوهات فيديوهات قصيرة لمحتوى تاريخي وتوثيقي.",
+      long:"30 برومبت لبناء سيناريوهات فيديوهات قصيرة (Reels/Shorts) في المحتوى التاريخي والتوثيقي، من الهوك الافتتاحي لآخر 3 ثواني، مبنية على هيكل سردي مُختبر يحافظ على نسبة المشاهدة.",
+      bullets:["30 برومبت سيناريو لفيديوهات 30-90 ثانية","هيكل سردي ثابت (هوك / تصعيد / خاتمة)","نسخة معدّلة لصوت الراوي الآلي"],
+      ideal:"قنوات المحتوى التاريخي والتوثيقي على السوشيال ميديا", sampleText:"Write a 45-second short-form script about [historical event]. Open with a shocking fact in the first 3 seconds, build tension, end with a cliffhanger question.", reqs:"ChatGPT + أي أداة تحويل نص لصوت"},
+    en:{title:"Video pack — 30 script prompts", desc:"Short-form video scripts for historical and documentary content.",
+      long:"30 prompts for building short-form video scripts (Reels/Shorts) in historical and documentary content, from the opening hook to the last 3 seconds, built on a tested narrative structure that holds retention.",
+      bullets:["30 script prompts for 30–90 second videos","Fixed narrative structure (hook / escalation / close)","Adapted version for AI narrator voice"],
+      ideal:"Historical and documentary content channels", sampleText:"Write a 45-second short-form script about [historical event]. Open with a shocking fact in the first 3 seconds, build tension, end with a cliffhanger question.", reqs:"ChatGPT + any text-to-speech tool"}},
+
+  { id:"full-archive", cat:"paid", icon:"🗂️", grad:"linear-gradient(135deg,#12142b,#2a2e55)", cta:"paid", price:"$19",
+    ar:{title:"الأرشيف الكامل — كل الباكات + تحديثات", desc:"وصول دائم لكل الباكات الحالية والقادمة، مع تحديثات شهرية.",
+      long:"وصول دائم لكل باكة موجودة حالياً في المتجر، بالإضافة لكل باكة جديدة تُنشر مستقبلاً، مع تحديث شهري يضيف 10-15 برومبت جديد حسب أحدث الأدوات والاتجاهات.",
+      bullets:["وصول دائم لكل الباكات الحالية والمستقبلية","تحديث شهري بـ10-15 برومبت جديد","دعم مباشر عبر البريد لأي استفسار"],
+      ideal:"صناع محتوى ومسوّقين محترفين يبنون مكتبة دائمة", sampleText:"يشمل كل عينات الباكات المذكورة أعلاه، بالإضافة لمحتوى حصري شهري.", reqs:"جميع الأدوات المذكورة في الباكات الفردية"},
+    en:{title:"Full archive — every pack + updates", desc:"Lifetime access to every current and future pack, with monthly updates.",
+      long:"Lifetime access to every pack currently in the store, plus every future pack, with a monthly update adding 10–15 new prompts based on the latest tools and trends.",
+      bullets:["Lifetime access to all current and future packs","Monthly update with 10-15 new prompts","Direct email support for any question"],
+      ideal:"Professional creators and marketers building a permanent library", sampleText:"Includes every sample from the packs above, plus exclusive monthly content.", reqs:"All tools referenced across the individual packs"}}
+];
+
+/* ---------------- state ---------------- */
+let currentLang = "ar";
+let currentFilter = "all";
+
+function t(key){ return STR[currentLang][key]; }
+
+/* ---------------- render helpers ---------------- */
+function priceLabel(p){
+  if(p.cta==="free") return t("priceFree");
+  if(p.cta==="locked") return t("priceLocked");
+  return p.price ? p.price : t("pricePaid");
+}
+function ctaLabel(p){
+  if(p.cta==="free") return t("btnFree");
+  if(p.cta==="locked") return t("btnLocked");
+  return t("btnPaid");
+}
+function ctaClass(p){
+  if(p.cta==="free") return "free";
+  if(p.cta==="locked") return "locked";
+  return "";
+}
+function badgeClass(cat){
+  if(cat==="free") return "badge-free";
+  if(cat==="locked") return "badge-locked";
+  return "badge-paid";
+}
+function badgeLabel(cat){
+  if(cat==="free") return t("tabFree");
+  if(cat==="locked") return t("tabLocked");
+  return t("tabPaid");
+}
+
+function productCard(p){
+  const d = p[currentLang];
+  return `
+  <button class="card" data-cat="${p.cat}" data-goto="p/${p.id}">
+    <div class="card-cover" style="background:${p.grad}">${p.icon}</div>
+    <div class="card-body">
+      <div class="card-top">
+        <span class="badge ${badgeClass(p.cat)}">${badgeLabel(p.cat)}</span>
+      </div>
+      <h3>${d.title}</h3>
+      <p>${d.desc}</p>
+      <div class="card-meta">
+        <span class="price">${priceLabel(p)}</span>
+        <span class="card-btn ${ctaClass(p)}">${ctaLabel(p)}</span>
+      </div>
+    </div>
+  </button>`;
+}
+
+function renderHome(){
+  const rows = PRODUCTS.map(productCard).join("");
+  document.title = t("brand") + " — " + t("storeTitle");
+  return `
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">${t("heroEyebrow")}</span>
+        <h1>${t("heroTitle1")}<br>${t("heroTitle2")} <span class="accent"></span>${t("heroTitle3")}</h1>
+        <p class="lede">${t("heroLede")}</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-goto="store">${t("heroBtn1")} ↓</button>
+          <button class="btn btn-ghost" data-goto="free">${t("heroBtn2")}</button>
+        </div>
+      </div>
+      <div class="terminal" aria-hidden="true">
+        <div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span></div>
+        <div class="term-body">
+          <div class="term-line">${t("termFile")}</div>
+          <div class="term-prompt" id="typed"></div>
+          <div class="term-output" id="termOutput">${t("termOutput")}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="storeSection">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2>${t("storeTitle")}</h2><p>${t("storeSub")}</p></div>
+      </div>
+      <div class="tabs">
+        <button class="tab ${currentFilter==='all'?'active':''}" data-filter="all">${t("tabAll")}</button>
+        <button class="tab ${currentFilter==='free'?'active':''}" data-filter="free">${t("tabFree")}</button>
+        <button class="tab ${currentFilter==='locked'?'active':''}" data-filter="locked">${t("tabLocked")}</button>
+        <button class="tab ${currentFilter==='paid'?'active':''}" data-filter="paid">${t("tabPaid")}</button>
+      </div>
+      <div class="grid" id="productGrid">${rows}</div>
+    </div>
+  </section>
+
+  <section id="howSection">
+    <div class="wrap">
+      <div class="section-head"><div><h2>${t("howTitle")}</h2><p>${t("howSub")}</p></div></div>
+      <div class="steps">
+        <div class="step"><span class="step-num">01 · ${t("tabFree")}</span><h4>${t("step1t")}</h4><p>${t("step1d")}</p></div>
+        <div class="step"><span class="step-num">02 · ${t("tabLocked")}</span><h4>${t("step2t")}</h4><p>${t("step2d")}</p></div>
+        <div class="step"><span class="step-num">03 · ${t("tabPaid")}</span><h4>${t("step3t")}</h4><p>${t("step3d")}</p></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return renderNotFound();
+  const d = p[currentLang];
+  document.title = d.title + " — " + t("brand");
+  const related = PRODUCTS.filter(x=>x.id!==id && x.cat===p.cat).slice(0,3);
+  const relatedHtml = related.length ? `
+    <div class="related">
+      <h3>${t("relatedTitle")}</h3>
+      <div class="grid">${related.map(productCard).join("")}</div>
+    </div>` : "";
+  return `
+  <section>
+    <div class="wrap">
+      <div class="breadcrumb">
+        <button data-goto="">${t("breadcrumbHome")}</button> / <button data-goto="store">${t("breadcrumbStore")}</button> / <span>${d.title}</span>
+      </div>
+      <div class="detail-grid">
+        <div>
+          <div class="detail-cover" style="background:${p.grad}">${p.icon}</div>
+          <div class="detail-badges">
+            <span class="badge ${badgeClass(p.cat)}">${badgeLabel(p.cat)}</span>
+          </div>
+        </div>
+        <div>
+          <h1 class="detail-title">${d.title}</h1>
+          <p class="detail-sub">${d.long}</p>
+
+          <div class="detail-buybar">
+            <span class="buybar-price">${priceLabel(p)}</span>
+            <span class="btn btn-primary" style="padding:11px 22px;">${ctaLabel(p)}</span>
+          </div>
+
+          <div class="detail-block">
+            <h3>${t("whatsInside")}</h3>
+            <ul class="feature-list">${d.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+          </div>
+
+          <div class="detail-block">
+            <h3>${t("idealFor")}</h3>
+            <p>${d.ideal}</p>
+          </div>
+
+          <div class="detail-block">
+            <h3>${t("sample")}</h3>
+            <div class="sample-box">${d.sampleText}</div>
+          </div>
+
+          <div class="detail-block">
+            <h3>${t("requirements")}</h3>
+            <p>${d.reqs}</p>
+          </div>
+        </div>
+      </div>
+      ${relatedHtml}
+    </div>
+  </section>`;
+}
+
+function renderNotFound(){
+  document.title = t("notFoundTitle") + " — " + t("brand");
+  return `
+  <section>
+    <div class="wrap not-found">
+      <span class="code">${t("notFoundCode")}</span>
+      <h2>${t("notFoundTitle")}</h2>
+      <p>${t("notFoundText")}</p>
+      <button class="btn btn-primary" data-goto="">${t("notFoundBtn")}</button>
+    </div>
+  </section>`;
+}
+
+/* ---------------- router ---------------- */
+function currentRoute(){
+  return location.hash.replace(/^#\/?/, "");
+}
+
+function renderRoute(){
+  const route = currentRoute();
+  let html;
+  if(route === "" ){ html = renderHome(); }
+  else if(route === "store"){ html = renderHome(); }
+  else if(route === "free"){ currentFilter="free"; html = renderHome(); }
+  else if(route === "how"){ html = renderHome(); }
+  else if(route.startsWith("p/")){ html = renderProduct(route.slice(2)); }
+  else { html = renderNotFound(); }
+
+  const app = document.getElementById("app");
+  const outgoing = app.querySelector(".view");
+  const swap = ()=>{
+    app.innerHTML = `<div class="view">${html}</div>`;
+    afterRender(route);
+    // scroll to relevant anchor without full navigation
+    if(route === "how"){ document.getElementById("howSection")?.scrollIntoView({behavior:"smooth"}); }
+    if(route === "store" || route === "free"){ document.getElementById("storeSection")?.scrollIntoView({behavior:"smooth"}); }
+    else { window.scrollTo({top:0, behavior:"instant"}); }
+  };
+  if(outgoing){
+    outgoing.classList.add("leaving");
+    setTimeout(swap, 200);
+  } else {
+    swap();
+  }
+}
+
+function afterRender(route){
+  // typing animation only exists on home view
+  const el = document.getElementById("typed");
+  if(el){
+    const text = t("termTyping");
+    let i = 0;
+    function type(){
+      if(i <= text.length){
+        el.innerHTML = text.slice(0,i) + '<span class="caret"></span>';
+        i++;
+        setTimeout(type, 42);
+      }
+    }
+    type();
+  }
+
+  // filter tabs
+  document.querySelectorAll(".tab").forEach(tab=>{
+    tab.addEventListener("click", ()=>{
+      currentFilter = tab.dataset.filter;
+      document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+      tab.classList.add("active");
+      document.querySelectorAll("#productGrid .card").forEach(c=>{
+        c.style.display = (currentFilter==="all" || c.dataset.cat===currentFilter) ? "flex" : "none";
+      });
+    });
+  });
+}
+
+/* ---------------- navigation delegation ---------------- */
+document.addEventListener("click", (e)=>{
+  const goto = e.target.closest("[data-goto]");
+  if(goto){
+    e.preventDefault();
+    const dest = goto.dataset.goto;
+    location.hash = "#/" + dest;
+  }
+  const navBtn = e.target.closest("[data-nav]");
+  if(navBtn){
+    e.preventDefault();
+    const dest = navBtn.dataset.nav;
+    location.hash = "#/" + (dest==="store"?"store":dest);
+    closeMobileMenu();
+  }
+});
+window.addEventListener("hashchange", renderRoute);
+
+/* ---------------- language switching ---------------- */
+function applyStaticStrings(){
+  document.getElementById("skipLink").textContent = t("skip");
+  document.getElementById("brandName").textContent = t("brand");
+  document.getElementById("navStore").textContent = t("navStore");
+  document.getElementById("navHow").textContent = t("navHow");
+  document.getElementById("navFree").textContent = t("navFree");
+  document.getElementById("ctaStore").textContent = t("cta");
+  document.getElementById("footNote").textContent = t("footNote");
+  document.getElementById("footStore").textContent = t("navStore");
+  document.getElementById("footHow").textContent = t("navHow");
+  document.getElementById("footContact").textContent = t("footContact");
+  document.querySelectorAll(".mobile-menu [data-nav]").forEach(b=>{
+    const key = b.dataset.nav === "store" ? "navStore" : b.dataset.nav === "how" ? "navHow" : "navFree";
+    b.textContent = t(key);
+  });
+}
+
+function setLang(lang){
+  currentLang = lang;
+  const html = document.getElementById("htmlRoot");
+  html.lang = lang;
+  html.dir = t("dir");
+  document.getElementById("btnAr").classList.toggle("active", lang==="ar");
+  document.getElementById("btnEn").classList.toggle("active", lang==="en");
+  applyStaticStrings();
+  renderRoute();
+  try{ localStorage.setItem("pl_lang", lang); }catch(e){}
+}
+
+document.getElementById("btnAr").addEventListener("click", ()=>setLang("ar"));
+document.getElementById("btnEn").addEventListener("click", ()=>setLang("en"));
+
+/* ---------------- mobile menu ---------------- */
+const menuToggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+function closeMobileMenu(){
+  mobileMenu.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded","false");
+}
+menuToggle.addEventListener("click", ()=>{
+  const open = mobileMenu.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", open ? "true":"false");
+});
+
+/* ---------------- init ---------------- */
+(function init(){
+  let saved = "ar";
+  try{ saved = localStorage.getItem("pl_lang") || "ar"; }catch(e){}
+  currentLang = saved;
+  const html = document.getElementById("htmlRoot");
+  html.lang = saved; html.dir = t("dir");
+  document.getElementById("btnAr").classList.toggle("active", saved==="ar");
+  document.getElementById("btnEn").classList.toggle("active", saved==="en");
+  applyStaticStrings();
+  renderRoute();
+})();
+</script>
+</body>
+</html>
